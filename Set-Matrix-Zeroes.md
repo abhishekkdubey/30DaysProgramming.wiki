@@ -34,3 +34,80 @@ You must do it `in place`.
 <code>-2<sup>31</sup> <= matrix[i][j] <= 2<sup>31 - 1</sup></code>
 
 ## Solutions:
+
+To Solve this problem we need to take 2 array 1st for storing row contains 0's and another for column.  
+![](https://github.com/abhishekkdubey/30DaysProgramming/blob/main/matrix_01.png)
+
+You can find out the code in Kotlin for O(n) complexity
+
+```Kotlin
+ fun setMatrixZeros(matrix: Array<IntArray>): Array<IntArray> {
+
+        var isFirstRowZero = false
+        var isFirstColumnZero = false
+
+
+        //Check if first row contains zero
+        for (i in 0..matrix.lastIndex) {
+            if (matrix[i][0] == 0) {
+                isFirstRowZero = true
+            }
+        }
+        //Check if first column contains zero
+        for (j in 0..matrix[0].lastIndex) {
+            if (matrix[0][j] == 0) {
+                isFirstColumnZero = true
+            }
+        }
+
+
+        //Look for the matrix starting from
+        for (i in 1..matrix.lastIndex) {
+            for (j in 1..matrix[i].lastIndex) {
+                if (matrix[i][j] == 0) {
+                    matrix[0][j] = 0
+                    matrix[i][0] = 0
+
+                }
+            }
+        }
+        
+        //Check for column, If any 0 found in 0th index
+        // colum mark entire row as 0 
+        for (i in 1..matrix.lastIndex) {
+            if (matrix[i][0] == 0) {
+                for (j in 1..matrix[i].lastIndex) {
+                    matrix[i][j] = 0
+                }
+            }
+        }
+
+        //Check for Row, If any 0 found in 0th index
+        //row mark entire column as 0 
+        for (j in 1..matrix[0].lastIndex) {
+            if (matrix[0][j] == 0) {
+                for (i in 1..matrix.lastIndex) {
+                    matrix[i][j] = 0
+                }
+            }
+        }
+
+        //If 0th index row was 0 mark entire 1st row as zero
+        if (isFirstRowZero) {
+            for (j in 0..matrix[0].lastIndex) {
+                matrix[0][j] = 0
+            }
+        }
+
+        //If 0th index column was 0 mark entire 1st row as zero
+        if (isFirstColumnZero) {
+            for (i in 0..matrix.lastIndex) {
+                matrix[i][0] = 0
+            }
+        }
+
+        return matrix
+
+    }
+
+```
